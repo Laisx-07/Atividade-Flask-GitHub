@@ -13,3 +13,8 @@ das rotas iniciais: /, /ola, /contato e /rota2.
 
 Integração do Flask com páginas HTML utilizando
 render_template e a pasta templates.
+
+## Versão 03
+
+Implementação de páginas dinâmicas com passagem
+de parâmetros pela URL.
