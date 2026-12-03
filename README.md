@@ -18,3 +18,9 @@ render_template e a pasta templates.
 
 Implementação de páginas dinâmicas com passagem
 de parâmetros pela URL.
+
+## Versão 04
+
+Implementação da herança de templates e criação
+do branch heranca-template.
+Reutilização da estrutura HTML entre as páginas.
