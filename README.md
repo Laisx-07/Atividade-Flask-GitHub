@@ -1,0 +1,10 @@
+# Atividade Flask - Controle de Versões
+
+Disciplina: Desenvolvimento Web III
+Aluno: Lais Alves da Silva
+Professora: Mariela Mizota Tamada
+
+## Versão 01
+
+Criação da aplicação Flask e implementação
+das rotas iniciais: /, /ola, /contato e /rota2.
