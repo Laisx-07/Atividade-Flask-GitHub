@@ -8,3 +8,8 @@ Professora: Mariela Mizota Tamada
 
 Criação da aplicação Flask e implementação
 das rotas iniciais: /, /ola, /contato e /rota2.
+
+## Versão 02
+
+Integração do Flask com páginas HTML utilizando
+render_template e a pasta templates.
