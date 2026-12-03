@@ -28,3 +28,7 @@ Reutilização da estrutura HTML entre as páginas.
 ## Versão 05
 
 Implementação do Formulário de login
+
+## Versão 06
+
+Implementação do processamento do Formulário de login, utilizando método POST

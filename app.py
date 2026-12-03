@@ -14,7 +14,7 @@ def saudacao(id):
    #retorna o arquivo homepage.html que está na pasta templates. No .html tem o campo {{campoNome}} que vai receber o valor do parâmetro id da rota
 
 
-#@meu_site.route('/ola/<id>')
+#@app_LaisAlves.route('/ola/<id>')
 #def saudacao():
 #    nome = request.args.get("id")
 #    return render_template('homepage_nome.html', campoNome= nome) #retorna o arquivo homepage.html que está na pasta templates
@@ -44,6 +44,18 @@ def dados_usuario2(p_nome, p_profissao, p_disciplina):
 @app_LaisAlves.route('/login')
 def login():
     return render_template("t_login.html")
+
+@app_LaisAlves.route('/autenticar', methods=['GET','POST'])
+def autenticarUsuario():
+    if request.method == 'POST':
+       usuario = request.form.get("nome_usuario")
+       senha = request.form.get("senha")
+    else:   
+       usuario = request.args.get("nome_usuario")
+       senha = request.args.get("senha")
+
+    return f"usuario: {usuario} e senha: {senha} recebidos com sucesso!"
+
 
 #esta função não está vinculado a rota, mas pode ser usada dentro de uma rota ou outra função ou invocada de fora
 def saudacaoes(nome): 
