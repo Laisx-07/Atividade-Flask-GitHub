@@ -1,68 +1,64 @@
-from flask import Flask, render_template, request
-
-app_LaisAlves = Flask(__name__,template_folder='templates')  #cria o objeto Flask, que é a aplicação web, e define a pasta templates como pasta de templates
-
-
-@app_LaisAlves.route('/ola')
-def raiz():   #esta função está vinculada a rota  /ola
-    return render_template('homepage.html')  #retorna o arquivo index.html que está na pasta templates
-
-#veja que o id é um parâmetro da rota e faz parte da URL, e não vai confundir com a rota /ola
-@app_LaisAlves.route('/ola/<id>') 
-def saudacao(id):
-   return render_template('homepage_nome.html', campoNome= id) 
-   #retorna o arquivo homepage.html que está na pasta templates. No .html tem o campo {{campoNome}} que vai receber o valor do parâmetro id da rota
+from flask import Flask, render_template
+from flask import request   #para trabalhar com os métodos GET e POST
+from flask import flash     #para msgs popup
+from flask import redirect  #para redirecionar páginas
 
 
-#@app_LaisAlves.route('/ola/<id>')
-#def saudacao():
-#    nome = request.args.get("id")
-#    return render_template('homepage_nome.html', campoNome= nome) #retorna o arquivo homepage.html que está na pasta templates
+# os templates coloca em outra pasta. 
+# Por padrão, fica na pasta templates e não precisa informar no template_folder,
+# mas se quiser armazenar em outra pasta indique nesse parâmetro.
+app_LaisAlves = Flask(__name__, template_folder='templates') 
+# no caso de usar flash pede a configuração de uma chave secreta
+app_LaisAlves.config['SECRET_KEY'] = "palavra-secreta-IFRO"
 
-@app_LaisAlves.route('/')
-@app_LaisAlves.route('/index')
-def index():   #esta função está vinculada a rota raíz / e rota /index
-    return render_template('t_index.html', nome ="Turma 2025") 
 
-@app_LaisAlves.route('/contato')
+@app_LaisAlves.route("/")       #se no navegador digitar / ou /index
+@app_LaisAlves.route("/index")  
+def index():
+    return render_template ("t_index.html") #optei por prefixar com t_ os nomes dos arquivos que usam template
+
+@app_LaisAlves.route("/contato")
 def contato():
-    return render_template('t_contato.html')  
+    return render_template("t_contato.html") 
 
-@app_LaisAlves.route('/usuario')
-def dados_usuario():
-    #nome_usuario="Mariela"
-    dados_usu = {"nome": "Mariela", "profissao": "Professora EBTT", "disciplina":"Desenvolvimento Web III"}
-    return render_template("t_usuario.html", dados = dados_usu)
-                                           #parâmetro recebe argumento
-                                           #colocar o site no ar
+#rota /usuarios COM passagem de argumentos
+@app_LaisAlves.route("/usuario/<nome_usuario>;<nome_profissao>")
+#rota /usuarios SEM passagem de argumentos --> definir valor padrão com defaults
+@app_LaisAlves.route("/usuario", defaults={"nome_usuario":"usuário?","nome_profissao":""})  
 
-@app_LaisAlves.route('/usuario/<p_nome>/<p_profissao>/<p_disciplina>')
-def dados_usuario2(p_nome, p_profissao, p_disciplina):
-    dados_usu = {"nome": p_nome, "profissao": p_profissao, "disciplina": p_disciplina}
-    return render_template("usuario.html", dados = dados_usu)
+def dados_usuario (nome_usuario, nome_profissao):
+    dados_usu = {"profissao": nome_profissao, "disciplina":"Desenvolvimento Web III"}
+    return render_template ("t_usuario.html", nome=nome_usuario, dados = dados_usu)  
 
-@app_LaisAlves.route('/login')
+#new
+@app_LaisAlves.route("/login")
 def login():
-    return render_template("t_login.html")
+    return render_template("t_login_flash_js_cadastro.html")
+    
+#new
+"""++++
+Para poder recuperar os argumentos passados nos parâmetros na URL precisa importar o pacote
+from flask import request
 
-@app_LaisAlves.route('/autenticar', methods=['GET','POST'])
-def autenticarUsuario():
-    if request.method == 'POST':
-       usuario = request.form.get("nome_usuario")
-       senha = request.form.get("senha")
-    else:   
-       usuario = request.args.get("nome_usuario")
-       senha = request.args.get("senha")
+Também precisa colocar que essa página aceita requisições de tipo GET ou POST
+O GET é padrão, mas no caso do POST altere no html method="POST"
+"""
+@app_LaisAlves.route("/autenticar", methods=['GET', 'POST']) 
+def autenticar():
+    #método POST - pega nos fields (campos) do formulário
+    usuario = request.form.get('nome_usuario')
+    senha = request.form.get('senha')
+    
+    if usuario == "admin" and senha == "Ifro2":
+        return f"usuario: {usuario} e senha: {senha}"
+    else:
+        #para não dar msg. na outra página, vamos manter na própria página com flash
+        #adicionar import flash
+        flash("Dados inválidos!")
+        flash("Login ou senha inválidos!")
+        return redirect ('/login') #adicionar import redirect
 
-    return f"usuario: {usuario} e senha: {senha} recebidos com sucesso!"
 
-
-#esta função não está vinculado a rota, mas pode ser usada dentro de uma rota ou outra função ou invocada de fora
-def saudacaoes(nome): 
-    return f"Boa noite, {nome}!. Tudo bem?"
-
-#maiores detalhes nos slides que estão no AVA.
-if __name__ == '__main__':  #verifica se o arquivo está sendo executado diretamente, e não importado
-    app_LaisAlves.run(port=7000)
-
-app_LaisAlves.run( port=6000)    #executa caso o o arquivo seja importado, mas não é uma boa prática, pois pode gerar conflito de portas
+if __name__ == "__main__": 
+     app_LaisAlves.run(port = 8000) 
+     

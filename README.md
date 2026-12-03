@@ -32,3 +32,7 @@ Implementação do Formulário de login
 ## Versão 06
 
 Implementação do processamento do Formulário de login, utilizando método POST
+
+## Versão 07
+
+Implementação da validação do Formulário de login, utilizando credenciais definidas
